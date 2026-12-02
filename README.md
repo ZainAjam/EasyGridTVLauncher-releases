@@ -1,0 +1,210 @@
+# Easy Grid TV Launcher
+
+**A simple, fast home screen for Android TV and Google TV: a grid of the apps you choose, sorted into
+categories you name, with an app drawer, recent apps and "now playing" controls one button away.**
+
+[**Download the latest version**](https://github.com/ZainAjam/EasyGridTVLauncher-releases/releases/latest)
+· [How to install](#install) · [What it does](#what-it-does) · [Settings](#settings)
+
+![The home screen: streaming apps in tidy rows](screenshots/01-home.png)
+
+> Easy Grid TV Launcher is not on Google Play. It is shared here as a signed APK, and it can update itself from
+> this page.
+
+## What it does
+
+- **Your apps, your grid.** Put the apps you really use on the home screen, 3 to 6 tiles in a row, and nothing
+  else. No ads, no recommendations, no promoted rows.
+- **Categories.** Group apps under titles of your own, such as *Streaming* or *Kids*, and give each title its own
+  font, colour and icon.
+- **App drawer.** Hold Home to slide in a list (or grid) of every app, to add it to the home screen, open it,
+  rename it, hide it or uninstall it.
+- **Recent apps.** Press Home twice to see the apps that are open, switch to one, or close one. **Close all**
+  frees up a slow box in one press.
+- **Now playing.** A button on the home screen shows what is playing in the background, and a small-window
+  (picture-in-picture) video, with **Open** and **Stop**.
+- **Make it yours.** Android TV or Google TV style, round or square tiles, your own tile pictures and names, a
+  wallpaper of app colours, a solid colour or your own photo.
+- **Back up and copy.** Save your whole setup to a file, or copy it from one TV to others on the same network.
+
+| Home screen with titled categories | Google TV style, rounded tiles |
+|---|---|
+| ![Categories with their own fonts, colours and icons](screenshots/02-categories-styled.png) | ![The Google TV style](screenshots/03-google-tv-style.png) |
+
+| All apps | Recent apps |
+|---|---|
+| ![The app drawer, sliding in from the right](screenshots/04-all-apps.png) | ![Recent apps, with a small-window video and Close all](screenshots/05-recent-apps.png) |
+
+*The apps in these pictures are stand-in demo apps made for the screenshots. The names and logos belong to their
+owners, who are not connected with this launcher.*
+
+## Install
+
+**You need:** an Android TV or Google TV box or TV running **Android 6.0 or newer**. Easy Grid TV Launcher has been
+tried on a TV box running Android 12. Other models and versions have not been tested.
+
+1. **Get the file.** Open the [latest release](https://github.com/ZainAjam/EasyGridTVLauncher-releases/releases/latest)
+   and download **`EasyGridTVLauncher-<version>.apk`**.
+2. **Put it on the TV.** Any of these works:
+   - Copy it to a USB drive and open it with a file manager app on the TV.
+   - Open the link in a downloader app on the TV.
+   - From a PC, with the TV's network debugging on:
+     ```powershell
+     adb connect <tv-address>:5555
+     adb install EasyGridTVLauncher-<version>.apk
+     ```
+3. **Allow the install** when Android asks about "unknown sources" or "install unknown apps" for the app you
+   opened the file with.
+4. **Open Easy Grid TV Launcher** from your apps. It starts with a short setup.
+
+The APK is signed with the author's own key and is the same one the launcher updates itself with. Your TV or Play
+Protect may warn that the app is not from the Play Store. Check the file's name and where it came from, then continue
+only if you trust it.
+
+### Updating
+
+In **Launcher settings → App versions → Check for updates**, the launcher asks this page whether there is a newer
+release. It looks only when you press the button. If there is one, it shows the version and what is new, and
+**Download and install** hands the file to Android, which asks before installing. From Android 8 you first allow
+Easy Grid TV Launcher to install apps. It uses that only for its own updates.
+
+## First-time setup
+
+On first launch you choose:
+
+1. **Style:** Android TV or Google TV. You can change it any time.
+2. **Permissions:** each is optional, and only switches on the feature it names:
+   - **Debugging access** lets the launcher list and close recent apps, show the picture-in-picture button, and
+     make itself the TV's default home screen. It connects only to your own TV (`127.0.0.1`), never to anything
+     else. You turn on **network debugging** in Android's Developer options, then tick **Always allow** when the
+     TV asks.
+   - **Notification access** lets the **Now playing** button see what is playing. It reads media controls only,
+     never your notifications.
+   - **Accessibility permission** lets the launcher notice a held Home button and a double press of Home. Nothing
+     on the screen is read. Skip it if you do not use those two gestures.
+3. **Home button:** let the launcher act on **Hold Home** and **Press Home twice**, or leave them to another
+   app, such as a button remapper.
+4. **Default launcher:** make it your home screen now, or keep the current one for the time being.
+
+Anything you skip can be done later in **Launcher settings**, and **Run setup again** goes through it once more.
+
+### Making it your home screen
+
+Most TV boxes keep their own home screen no matter what, so **Make default launcher** (Launcher settings →
+Advanced) asks Android to switch off the box's own Android TV / Google TV home screens and use this one. It shows
+exactly what it will turn off, and asks first. It needs debugging access.
+
+> **Switch it off before you uninstall the launcher.** Otherwise the box may be left with no home screen. If that
+> happens, from a PC turn the original back on:
+> ```powershell
+> adb connect <tv-address>:5555
+> adb shell pm enable com.google.android.tvlauncher
+> adb shell pm enable com.google.android.apps.tv.launcherx
+> adb shell pm enable com.google.android.tungsten.setupwraith
+> ```
+> (Only the ones your box had will exist. The launcher lists what it turned off before it does it.)
+
+## Using it
+
+| Remote | Does |
+|---|---|
+| **Home** | Home screen |
+| **Hold Home** | App drawer, sliding in from the right |
+| **Press Home twice** | Recent apps |
+| **OK** on the gear button | **Launcher settings** or **System settings** |
+| **Hold OK** (or Menu, Info) on a home tile | A menu: **Remove from home screen**, **Move**, **Add to category**, **Edit tile**, **App info** |
+| **Hold OK** on an app in All apps | **Add to home screen**, **Open**, **Edit tile**, **Hide from All apps**, **Uninstall**, **App info** |
+| **Up** on a recent app | Closes it |
+| **Back** | Closes the drawer; on the home screen, selects the first tile |
+
+Boxes whose remote cannot hold or double-press Home can use a button remapper (such as tvQuickActions) to open the
+launcher's screens instead. They are called **Easy Grid TV Launcher**, **Launcher settings**, **All apps** and
+**Recent apps**.
+
+### Moving tiles and categories
+
+On a home tile choose **Move**. The tile you are moving keeps its colour and grows a little, while everything else
+goes grey, so it is clear what is being moved. Use the arrows and watch it trade places with its neighbour. **OK**
+saves, **Back** cancels. To move a whole category, go left from the first tile in it, choose the move (arrows)
+button by its title, and press Up or Down.
+
+### Categories
+
+Hold OK on a tile and choose **Add to category**, or manage them in **Launcher settings → Home screen → Manage
+categories**. Each category can be renamed, restyled (font, size, bold, italic, colour and icon, with icons for
+entertainment, video, photos, cloud, shopping, privacy, tools, system tweaks and more), moved up or down, or
+deleted. Deleting a category keeps its apps.
+
+### Recent apps and Now playing
+
+**Recent apps** lists apps that are playing, apps with an open screen, and other apps still running. An app Android
+has put to sleep shows greyed out, and you choose whether such apps look the same, greyed, or are left out. Press
+OK to open one, Up to close it, or **Close all**.
+
+On the home screen, the **Now playing** button (three moving bars) and the **picture-in-picture** button appear
+at the top left while something is playing. They open a card with the artwork, title, **Open** and **Stop**.
+**Exclude from Recent Apps** protects the apps you never want closed from the launcher.
+
+### Your own names and pictures
+
+**Edit tile** gives any app a name and tile picture of your own. The launcher has its own picture chooser for
+boxes without a file picker. It also does for your wallpaper photo.
+
+## Settings
+
+Press OK on the **gear** button, then **Launcher settings**.
+
+| Section | What is in it |
+|---|---|
+| **General** | Style (Android TV or Google TV) · Tile corners · Tile border colour |
+| **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Spacing · Manage categories · Wallpaper and dimming · Clock |
+| **App Drawer** | Layout (list or grid) · Panel width · Tiles or Icons, and their size · Hidden apps |
+| **Recent apps** | Exclude from Recent Apps · Inactive apps |
+| **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
+| **Advanced** | Make default launcher · Remote control (Hold Home, Press Home twice) |
+| **Permissions** | Debugging access · Notification access · Accessibility permission |
+| **App versions** | About (features and what is new) · Check for updates |
+
+![Launcher settings: General and Home screen](screenshots/06-settings-general.png)
+
+| App Drawer and Recent apps | Advanced and Permissions |
+|---|---|
+| ![App drawer and recent apps settings](screenshots/07-settings-drawer-recent.png) | ![Make default launcher, remote control and permissions](screenshots/08-settings-advanced-permissions.png) |
+
+### Backup, restore and copying to other TVs
+
+- **Back up** saves your home screen, categories, looks, wallpaper, tile names and pictures to a file in
+  `Download/EasyGridTVLauncher/`. **Restore a backup** puts them back, for example on a new box. The backup holds
+  no passwords or keys.
+- **Copy between TVs** sends chosen settings from one TV running Easy Grid TV Launcher to others on the same
+  network. You pair TVs once with a 6-digit code. Each receiving TV chooses whether to **ask each time** or
+  **always allow** a sending TV, and the **Paired TVs** list shows what each TV has allowed.
+
+## Privacy
+
+- No account, no ads, no tracking, no analytics.
+- The launcher uses the network only to talk to **your own TV** (for recent apps and the default launcher), to **other
+  TVs you pair** on your home network, and to **GitHub when you press Check for updates**.
+- It never reads your notifications and never reads what is on the screen.
+- Everything it knows about your setup stays on the TV, apart from backups you make yourself.
+
+## Questions and problems
+
+- **Recent apps says network debugging is off.** In Android's *Settings → Device Preferences → About*, press
+  *Build* seven times to unlock **Developer options**, then turn on **Network debugging** (or *ADB debugging* over
+  the network) and open Recent apps again. Boxes that offer only *Wireless debugging* with a pairing code and no
+  plain network debugging are not supported.
+- **Hold Home or double-press Home does nothing.** Turn on the **Accessibility permission** and the two switches under
+  *Advanced → Remote control*. If another app already uses Home, let that one do the job and turn the launcher's
+  switches off.
+- **My box asks me to choose a home screen.** You have not used **Make default launcher** yet, or another launcher is
+  also installed.
+- **An update will not install.** The TV must allow installs from the app. The new file must also be signed with the
+  same key as the one you have.
+- **Something else.** Open an issue on this page's **Issues** tab and say which TV or box and which Android version
+  you have.
+
+## Version history
+
+See the [releases page](https://github.com/ZainAjam/EasyGridTVLauncher-releases/releases) for what changed in
+each version. The same list is in the app, under **App versions → About**.
