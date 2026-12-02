@@ -26,6 +26,8 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
 - **Make it yours.** Android TV or Google TV style, round or square tiles, your own tile pictures and names, a
   wallpaper of app colours, a solid colour or your own photo.
 - **Back up and copy.** Save your whole setup to a file, or copy it from one TV to others on the same network.
+- **Home Assistant.** Connect your own Home Assistant server, and control lights, air conditioners, switches, blinds
+  and doors, locks, vacuums, fans, cameras and sensors from a side panel, with your favourites at the top.
 
 | Home screen with titled categories | Google TV style, rounded tiles |
 |---|---|
@@ -145,6 +147,42 @@ On the home screen, the **Now playing** button (three moving bars) and the **pic
 at the top left while something is playing. They open a card with the artwork, title, **Open** and **Stop**.
 **Exclude from Recent Apps** protects the apps you never want closed from the launcher.
 
+### Home Assistant
+
+If you run a [Home Assistant](https://www.home-assistant.io/) server on your home network, the launcher can show a
+panel for the devices you choose, and control them. It talks only to your server, with an access token that you make.
+
+**Connect it.** In Home Assistant, open your profile, then **Security**, and create a **long-lived access token**. On
+the TV, open **Launcher settings → Smart home → Home Assistant → Connect to Home Assistant**. Give the server's
+address, such as `http://192.168.1.20:8123` (without a port, 8123 is used), and then the token. The token is long, so
+the phone keyboard of the Google TV remote app helps. A server at an `https://` address with its own certificate is not
+supported.
+
+**Choose the devices.** **Devices on the panel** lists the kinds of device, such as lights or climate. Open one, and
+tick the devices to show, using **Search** to find them by part of a name. **Refresh devices** reads everything from
+Home Assistant again, and takes off the panel anything it no longer has.
+
+**The panel.** A **Home Assistant** button appears at the top of the home screen, and opens a side panel in the chosen
+look. It has a small button for each kind of device, and your favourites below.
+
+| On the panel | Does |
+|---|---|
+| **OK** on a device that only turns on and off | Switches it |
+| **OK** on a device with more to it | Opens a menu of its controls: a light's brightness, white, colour and effects; an air conditioner's mode, temperature, fan, swing and preset; a blind's position; a fan's speed and direction; a vacuum's start, pause, dock and fan speed |
+| **Left** and **Right** on a light or thermostat | Dims or brightens it, or changes the temperature |
+| **OK** on a camera | Shows its picture, renewed every couple of seconds |
+| **Hold OK** on a device | **Set as favourite** or remove it, **Rename**, and **Move** (in the favourites) |
+| **Hold OK** on a kind-of-device button | **Edit title**, **Colour**, **Move** along the row, and reset |
+| **OK** on a kind-of-device button | Lists its devices; **Back** returns |
+
+Sensors are shown but not switched, and unlocking a lock asks first. In **Launcher settings → Smart home** you can
+hide the home screen button, and a button remapper can still open the panel as the activity
+`com.zainajam.easygridtvlauncher/.HomeAssistantActivity`, listed as **Home Assistant**.
+
+**Backups and other TVs.** A backup keeps the server's address, the chosen devices, favourites, names and button
+settings, but never the access token, so after restoring you enter the token again. Copying to other TVs can send the
+token too, over the paired connection.
+
 ### Your own names and pictures
 
 **Edit tile** gives any app a name and tile picture of your own. The launcher has its own picture chooser for
@@ -160,6 +198,7 @@ Press OK on the **gear** button, then **Launcher settings**.
 | **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Spacing · Manage categories · Wallpaper and dimming · Clock |
 | **App Drawer** | Layout (list or grid) · Panel width · Tiles or Icons, and their size · Hidden apps |
 | **Recent apps** | Exclude from Recent Apps · Inactive apps |
+| **Smart home** | Home Assistant: connect · Home screen button · Devices on the panel · Refresh devices · Disconnect |
 | **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
 | **Advanced** | Make default launcher · Remote control (Hold Home, Press Home twice) |
 | **Permissions** | Debugging access · Notification access · Accessibility permission |
@@ -184,7 +223,10 @@ Press OK on the **gear** button, then **Launcher settings**.
 
 - No account, no ads, no tracking, no analytics.
 - The launcher uses the network only to talk to **your own TV** (for recent apps and the default launcher), to **other
-  TVs you pair** on your home network, and to **GitHub when you press Check for updates**.
+  TVs you pair** on your home network, to **your own Home Assistant server** if you connect one, and to **GitHub when
+  you press Check for updates**.
+- The Home Assistant access token is kept on the TV, sealed with a key in the TV's key store. It is not in a backup,
+  and it goes to another TV only if you choose to copy it to one you have paired.
 - It never reads your notifications and never reads what is on the screen.
 - Everything it knows about your setup stays on the TV, apart from backups you make yourself.
 
