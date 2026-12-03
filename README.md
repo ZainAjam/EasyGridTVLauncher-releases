@@ -168,14 +168,15 @@ look. It has a small button for each kind of device, and your favourites below.
 | On the panel | Does |
 |---|---|
 | **OK** on a device that only turns on and off | Switches it |
-| **OK** on a device with more to it | Opens a menu of its controls: a light's brightness, white, colour and effects; an air conditioner's mode, temperature, fan, swing and preset; a blind's position; a fan's speed and direction; a vacuum's start, pause, dock and fan speed |
+| **OK** on a device with more to it | Opens a compact widget of its controls, with the device's state at the top: sliders for a light's brightness and white and for an air conditioner's temperature, a blind's position and a fan's speed (**Left** and **Right** move them), and rows of choices such as colour, mode, fan, swing, preset and a vacuum's fan speed, with buttons for a vacuum's start, pause and dock |
 | **Left** and **Right** on a light or thermostat | Dims or brightens it, or changes the temperature |
 | **OK** on a camera | Shows its picture, renewed every couple of seconds |
 | **Hold OK** on a device | **Set as favourite** or remove it, **Rename**, and **Move** (in the favourites) |
 | **Hold OK** on a kind-of-device button | **Edit title**, **Colour**, **Move** along the row, and reset |
 | **OK** on a kind-of-device button | Lists its devices; **Back** returns |
 
-Sensors are shown but not switched, and unlocking a lock asks first. In **Launcher settings → Smart home** you can
+A light, switch, fan, air conditioner or vacuum shows a solid picture while it is on or working, and a dimmer
+outline when it is not. Sensors are shown but not switched, and unlocking a lock asks first. In **Launcher settings → Smart home** you can
 hide the home screen button, and a button remapper can still open the panel as the activity
 `com.zainajam.easygridtvlauncher/.HomeAssistantActivity`, listed as **Home Assistant**.
 
