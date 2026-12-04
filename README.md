@@ -27,7 +27,8 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
   wallpaper of app colours, a solid colour or your own photo.
 - **Back up and copy.** Save your whole setup to a file, or copy it from one TV to others on the same network.
 - **Home Assistant.** Connect your own Home Assistant server, and control lights, air conditioners, switches, blinds
-  and doors, locks, vacuums, fans, cameras and sensors from a side panel, with your favourites at the top.
+  and doors, locks, vacuums, fans, cameras and sensors from a side panel, with your favourites at the top. Open it
+  from the home screen, or from any app with a button on your remote.
 
 | Home screen with titled categories | Google TV style, rounded tiles |
 |---|---|
@@ -82,8 +83,8 @@ On first launch you choose:
      TV asks.
    - **Notification access** lets the **Now playing** button see what is playing. It reads media controls only,
      never your notifications.
-   - **Accessibility permission** lets the launcher notice a held Home button and a double press of Home. Nothing
-     on the screen is read. Skip it if you do not use those two gestures.
+   - **Accessibility permission** lets the launcher notice a held Home button, a double press of Home, and a remote
+     button you choose for Home Assistant. Nothing on the screen is read. Skip it if you use none of these.
 3. **Home button:** let the launcher act on **Hold Home** and **Press Home twice**, or leave them to another
    app, such as a button remapper.
 4. **Default launcher:** make it your home screen now, or keep the current one for the time being.
@@ -168,20 +169,41 @@ look. It has a small button for each kind of device, and your favourites below.
 | On the panel | Does |
 |---|---|
 | **OK** on a device that only turns on and off | Switches it |
-| **OK** on a device with more to it | Opens a compact widget of its controls, with the device's state at the top: sliders for a light's brightness and white and for an air conditioner's temperature, a blind's position and a fan's speed (**Left** and **Right** move them), and rows of choices such as colour, mode, fan, swing, preset and a vacuum's fan speed, with buttons for a vacuum's start, pause and dock |
+| **OK** on a device with more to it | Opens a popup of its controls (see below). One with an on and off button opens with it selected |
 | **Left** and **Right** on a light or thermostat | Dims or brightens it, or changes the temperature |
 | **OK** on a camera | Shows its picture, renewed every couple of seconds |
 | **Hold OK** on a device | **Set as favourite** or remove it, **Rename**, and **Move** (in the favourites) |
 | **Hold OK** on a kind-of-device button | **Edit title**, **Colour**, **Move** along the row, and reset |
 | **OK** on a kind-of-device button | Lists its devices; **Back** returns |
 
+**Device popups.**
+
+- **Air conditioners** have a large temperature dial with **−** and **+** under it, tiles for the mode, and rows for
+  fan, swing and preset. The popup widens to fit them.
+- **Vacuums** have a battery dial, buttons to start or pause, stop, dock, clean a spot and locate, and the fan speed.
+  Only what your vacuum supports is shown.
+- **Lights** have a brightness dial, thick bars for brightness and white (**Left** and **Right** move them), colours
+  and effects.
+- **Fans, blinds and doors** have sliders and buttons for speed, direction, position and more.
+
 A light, switch, fan, air conditioner or vacuum shows a solid picture while it is on or working, and a dimmer
-outline when it is not. Sensors are shown but not switched, and unlocking a lock asks first. In **Launcher settings → Smart home** you can
-hide the home screen button, and a button remapper can still open the panel as the activity
+outline when it is not. Sensors are shown but not switched, and unlocking a lock asks first.
+
+**A button on your remote.** In **Launcher settings → Smart home → Home Assistant → Remote button**, press the button
+you want, and it opens the panel from any app. Choose a **single press**, or a **long press** so that a short press
+keeps doing what it did (a few apps act the moment a button goes down, and still will). It needs the Accessibility
+permission. Some buttons, such as Home, Back, the arrows, OK, power and volume, can't be used, and if nothing happens
+when you press another, your box keeps that button for itself.
+
+**The home screen button.** In **Launcher settings → Smart home → Smart Home on Home Screen** you can hide it, or give
+it a plain house or the Home Assistant icon. A button remapper can also open the panel, as the activity
 `com.zainajam.easygridtvlauncher/.HomeAssistantActivity`, listed as **Home Assistant**.
 
+*Home Assistant and its logo are trademarks of the Open Home Foundation. Easy Grid TV Launcher is not made by or
+affiliated with Home Assistant or the Open Home Foundation.*
+
 **Backups and other TVs.** A backup keeps the server's address, the chosen devices, favourites, names and button
-settings, but never the access token, so after restoring you enter the token again. Copying to other TVs can send the
+settings (the remote button and the home screen button included), but never the access token, so after restoring you enter the token again. Copying to other TVs can send the
 token too, over the paired connection.
 
 ### Your own names and pictures
@@ -199,7 +221,7 @@ Press OK on the **gear** button, then **Launcher settings**.
 | **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Spacing · Manage categories · Wallpaper and dimming · Clock |
 | **App Drawer** | Layout (list or grid) · Panel width · Tiles or Icons, and their size · Hidden apps |
 | **Recent apps** | Exclude from Recent Apps · Inactive apps |
-| **Smart home** | Home Assistant: connect · Home screen button · Devices on the panel · Refresh devices · Disconnect |
+| **Smart home** | Smart Home on Home Screen: show · what it opens · icon. Home Assistant: connect · remote button · devices on the panel · refresh devices · disconnect |
 | **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
 | **Advanced** | Make default launcher · Remote control (Hold Home, Press Home twice) |
 | **Permissions** | Debugging access · Notification access · Accessibility permission |
