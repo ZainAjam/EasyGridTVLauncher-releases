@@ -150,7 +150,11 @@ button by its title, and press Up or Down.
 ### Categories
 
 Hold OK on a tile and choose **Add to category**, or manage them in **Launcher settings → Home screen → Manage
-categories**. Each category can be renamed, restyled (font, size, bold, italic, colour and icon, with icons for
+categories**. A tile already in a category has **Move to another category** instead: pick another one, make a new one,
+or choose **No category**. In lists like this, rows that do something have an icon and a colour of their own, so they
+aren't mistaken for your category names.
+
+Each category can be renamed, restyled (font, size, bold, italic, colour and icon, with icons for
 entertainment, video, photos, cloud, shopping, privacy, tools, system tweaks and more), moved up or down, or
 deleted. Deleting a category keeps its apps.
 
