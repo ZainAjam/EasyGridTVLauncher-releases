@@ -189,7 +189,7 @@ Home Assistant again, and takes off the panel anything it no longer has.
 
 **The panel.** A smart home button at the top of the home screen, a house unless you give it the Home Assistant icon,
 opens a side panel in the chosen look. Until Home Assistant is connected, the button asks whether you want to set up
-your smart home, and takes you to its settings. It has a small button for each kind of device, ending with a silver **Settings** button, and your favourites
+your smart home, and takes you to its settings. The panel has a small button for each kind of device, ending with a silver **Settings** button, and your favourites
 below.
 
 | On the panel | Does |
