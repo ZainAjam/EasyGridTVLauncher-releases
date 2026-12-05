@@ -247,8 +247,6 @@ Press OK on the **gear** button, then **Launcher settings**.
 |---|---|
 | ![App drawer and recent apps settings](screenshots/07-settings-drawer-recent.png) | ![Advanced settings and permissions](screenshots/08-settings-advanced-permissions.png) |
 
-*These two pictures are from an earlier version, before the Remote control button settings.*
-
 ### Backup, restore and copying to other TVs
 
 - **Back up** saves your home screen, categories, looks, wallpaper, tile names and pictures to a file in
