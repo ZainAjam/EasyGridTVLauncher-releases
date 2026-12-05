@@ -16,7 +16,7 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
 - **Your apps, your grid.** Put the apps you really use on the home screen, 3 to 6 tiles in a row, and nothing
   else. No ads, no recommendations, no promoted rows.
 - **Categories.** Group apps under titles of your own, such as *Streaming* or *Kids*, and give each title its own
-  font, colour and icon.
+  font, colour and icon. First-time setup can sort several apps at once.
 - **App drawer.** Hold Home, or press a remote button you choose, to slide in a list (or grid) of every app, to add
   it to the home screen, open it, rename it, hide it or uninstall it.
 - **Recent apps.** Press Home twice, or a button you choose, to see the apps that are open, switch to one, or close
@@ -73,7 +73,7 @@ Easy Grid TV Launcher to install apps. It uses that only for its own updates.
 
 ## First-time setup
 
-On first launch you choose:
+On first launch you can restore a backup, or set up as new in five steps:
 
 1. **Style:** Android TV or Google TV. You can change it any time.
 2. **Permissions:** each is optional, and only switches on the feature it names:
@@ -85,9 +85,13 @@ On first launch you choose:
      never your notifications.
    - **Accessibility permission** lets the launcher notice a held Home button, a double press of Home, and the remote
      buttons you choose. Nothing on the screen is read. Skip it if you use none of these.
-3. **Home button:** let the launcher act on **Hold Home** and **Press Home twice**, or leave them to another
-   app, such as a button remapper.
-4. **Default launcher:** make it your home screen now, or keep the current one for the time being.
+3. **Remote control:** should the launcher act on your remote to open Recent apps, the app drawer and smart home
+   panels? **Yes** turns on **Hold Home** for the app drawer and **Press Home twice** for Recent apps, keeping any
+   button you had already chosen. **No** turns all of the launcher's remote buttons off, for a box that another app,
+   such as a button remapper, already manages.
+4. **Categories:** optional. Tick several apps at once, then put them in a category (new or existing), in none, or
+   keep them off the home screen. Apps kept off it stay in the app drawer.
+5. **Default launcher:** make it your home screen now, or keep the current one for the time being.
 
 Anything you skip can be done later in **Launcher settings**, and **Run setup again** goes through it once more.
 
@@ -183,8 +187,9 @@ supported.
 tick the devices to show, using **Search** to find them by part of a name. **Refresh devices** reads everything from
 Home Assistant again, and takes off the panel anything it no longer has.
 
-**The panel.** A **Home Assistant** button appears at the top of the home screen, and opens a side panel in the chosen
-look. It has a small button for each kind of device, ending with a silver **Settings** button, and your favourites
+**The panel.** A smart home button at the top of the home screen, a house unless you give it the Home Assistant icon,
+opens a side panel in the chosen look. Until Home Assistant is connected, the button asks whether you want to set up
+your smart home, and takes you to its settings. It has a small button for each kind of device, ending with a silver **Settings** button, and your favourites
 below.
 
 | On the panel | Does |
@@ -215,8 +220,9 @@ outline when it is not. Sensors are shown but not switched, and unlocking a lock
 button, and it opens the panel over any app; pressing it again closes the panel. See
 [Remote control buttons](#remote-control-buttons).
 
-**The home screen button.** In **Launcher settings → Smart home → Launch from home screen** you can hide it, or give
-it a plain house or the Home Assistant icon. A button remapper can also open the panel, as the activity
+**The home screen button.** It shows from the start, whether or not a smart home is connected. In **Launcher
+settings → Smart home → Launch from home screen** you can hide it, or give it a plain house or the Home Assistant
+icon. A button remapper can also open the panel, as the activity
 `com.zainajam.easygridtvlauncher/.HomeAssistantActivity`, listed as **Home Assistant**.
 
 *Home Assistant and its logo are trademarks of the Open Home Foundation. Easy Grid TV Launcher is not made by or
