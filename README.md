@@ -23,7 +23,7 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
   one. **Close all** frees up a slow box in one press.
 - **Now playing.** A button on the home screen shows what is playing in the background, and a small-window
   (picture-in-picture) video, with **Open** and **Stop**.
-- **Make it yours.** Android TV or Google TV style, round or square tiles, your own tile pictures and names, a
+- **Make it yours.** Android TV, Google TV or [One UI style](#styles), round or square tiles, your own tile pictures and names, a
   wallpaper of app colours, a solid colour or your own photo.
 - **Back up and copy.** Save your whole setup to a file, or copy it from one TV to others on the same network.
 - **Home Assistant.** Connect your own Home Assistant server, and control lights, air conditioners, switches, blinds
@@ -75,7 +75,7 @@ Easy Grid TV Launcher to install apps. It uses that only for its own updates.
 
 On first launch you can restore a backup, or set up as new in five steps:
 
-1. **Style:** Android TV or Google TV. You can change it any time.
+1. **Style:** Android TV, Google TV or One UI (see [Styles](#styles)). You can change it any time.
 2. **Permissions:** each is optional, and only switches on the feature it names:
    - **Debugging access** lets the launcher list and close recent apps, show the picture-in-picture button, and
      make itself the TV's default home screen. It connects only to your own TV (`127.0.0.1`), never to anything
@@ -243,7 +243,7 @@ Press OK on the **gear** button, then **Launcher settings**.
 
 | Section | What is in it |
 |---|---|
-| **General** | Style (Android TV or Google TV) · Tile corners · Tile border colour |
+| **General** | Style (Android TV, Google TV or One UI) · Tile corners · Tile border colour |
 | **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Spacing · Manage categories · Wallpaper and dimming · Clock |
 | **App drawer** | Remote control button · Layout (list or grid) · Panel width · Tiles and icons, and their size · Hidden apps |
 | **Recent apps** | Remote control button · Exclude from Recent apps · Inactive apps |
@@ -258,6 +258,24 @@ Press OK on the **gear** button, then **Launcher settings**.
 | App drawer and Recent apps | Advanced and Permissions |
 |---|---|
 | ![App drawer and recent apps settings](screenshots/07-settings-drawer-recent.png) | ![Advanced settings and permissions](screenshots/08-settings-advanced-permissions.png) |
+
+### Styles
+
+**Style**, under **General**, changes the look of every screen of the launcher, including its menus and questions.
+
+| Style | Looks like | Font |
+|---|---|---|
+| **Android TV** (to begin with) | Flat panels down the right of the screen | Your TV's own |
+| **Google TV** | Navy surfaces, rounded cards, and settings that fill the screen | Google Sans |
+| **One UI** | Black screens, large titles, rows grouped in rounded blocks, and menus along the bottom | Hind |
+
+- Android 6 and 7 show every style in the TV's own font. So do letters a style's font lacks: Hind has Latin letters
+  only.
+- One UI follows the dark mode of Samsung's
+  [One UI design guidelines](https://developer.samsung.com/one-ui/index.html). Samsung's own fonts are not included.
+- Google Sans, and Hind by Indian Type Foundry, are used under the
+  [SIL Open Font License](https://openfontlicense.org); their licences are inside the app.
+- Neither Google nor Samsung makes or endorses this launcher.
 
 ### Backup, restore and copying to other TVs
 
