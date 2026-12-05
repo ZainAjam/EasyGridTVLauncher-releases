@@ -17,10 +17,10 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
   else. No ads, no recommendations, no promoted rows.
 - **Categories.** Group apps under titles of your own, such as *Streaming* or *Kids*, and give each title its own
   font, colour and icon.
-- **App drawer.** Hold Home to slide in a list (or grid) of every app, to add it to the home screen, open it,
-  rename it, hide it or uninstall it.
-- **Recent apps.** Press Home twice to see the apps that are open, switch to one, or close one. **Close all**
-  frees up a slow box in one press.
+- **App drawer.** Hold Home, or press a remote button you choose, to slide in a list (or grid) of every app, to add
+  it to the home screen, open it, rename it, hide it or uninstall it.
+- **Recent apps.** Press Home twice, or a button you choose, to see the apps that are open, switch to one, or close
+  one. **Close all** frees up a slow box in one press.
 - **Now playing.** A button on the home screen shows what is playing in the background, and a small-window
   (picture-in-picture) video, with **Open** and **Stop**.
 - **Make it yours.** Android TV or Google TV style, round or square tiles, your own tile pictures and names, a
@@ -83,8 +83,8 @@ On first launch you choose:
      TV asks.
    - **Notification access** lets the **Now playing** button see what is playing. It reads media controls only,
      never your notifications.
-   - **Accessibility permission** lets the launcher notice a held Home button, a double press of Home, and a remote
-     button you choose for Home Assistant. Nothing on the screen is read. Skip it if you use none of these.
+   - **Accessibility permission** lets the launcher notice a held Home button, a double press of Home, and the remote
+     buttons you choose. Nothing on the screen is read. Skip it if you use none of these.
 3. **Home button:** let the launcher act on **Hold Home** and **Press Home twice**, or leave them to another
    app, such as a button remapper.
 4. **Default launcher:** make it your home screen now, or keep the current one for the time being.
@@ -120,9 +120,25 @@ exactly what it will turn off, and asks first. It needs debugging access.
 | **Up** on a recent app | Closes it |
 | **Back** | Closes the drawer; on the home screen, selects the first tile |
 
+### Remote control buttons
+
+The **App drawer**, **Recent apps** and **Home Assistant** (under **Smart home**, once connected) each have a
+**Remote control button** setting in **Launcher settings**, and they work alike:
+
+- **Off**; or **Hold Home** for the app drawer and **Press Home twice** for Recent apps; or **another button** of your
+  remote.
+- For another button, press it when asked, then choose a **single press**, or a **long press** so that a short press
+  keeps doing what it did (a few apps act the moment a button goes down, and still will).
+- A button opens one thing only. Home, Back, the arrows, OK, power and volume can't be chosen, and if nothing happens
+  when you press another, your box keeps that button for itself.
+
+They need the Accessibility permission, which is asked for when you turn one on. **If another button remapper, such as
+tvQuickActions, Button Remapper or Button Mapper, already manages your box through Accessibility, leave them off.**
+
 Boxes whose remote cannot hold or double-press Home can use a button remapper (such as tvQuickActions) to open the
 launcher's screens instead. They are called **Easy Grid TV Launcher**, **Launcher settings**, **All apps** and
-**Recent apps**.
+**Recent apps**. If you set a remapper up before version 1.7.4, choose its **All apps** and **Recent apps** actions
+again: their activities are now `.AppsDrawerActivity` and `.RecentAppsActivity`.
 
 ### Moving tiles and categories
 
@@ -146,7 +162,7 @@ OK to open one, Up to close it, or **Close all**.
 
 On the home screen, the **Now playing** button (three moving bars) and the **picture-in-picture** button appear
 at the top left while something is playing. They open a card with the artwork, title, **Open** and **Stop**.
-**Exclude from Recent Apps** protects the apps you never want closed from the launcher.
+**Exclude from Recent apps** protects the apps you never want closed from the launcher.
 
 ### Home Assistant
 
@@ -189,13 +205,11 @@ look. It has a small button for each kind of device, and your favourites below.
 A light, switch, fan, air conditioner or vacuum shows a solid picture while it is on or working, and a dimmer
 outline when it is not. Sensors are shown but not switched, and unlocking a lock asks first.
 
-**A button on your remote.** In **Launcher settings → Smart home → Home Assistant → Remote button**, press the button
-you want, and it opens the panel from any app. Choose a **single press**, or a **long press** so that a short press
-keeps doing what it did (a few apps act the moment a button goes down, and still will). It needs the Accessibility
-permission. Some buttons, such as Home, Back, the arrows, OK, power and volume, can't be used, and if nothing happens
-when you press another, your box keeps that button for itself.
+**A button on your remote.** In **Launcher settings → Smart home → Home Assistant → Remote control button**, choose a
+button, and it opens the panel over any app; pressing it again closes the panel. See
+[Remote control buttons](#remote-control-buttons).
 
-**The home screen button.** In **Launcher settings → Smart home → Smart Home on Home Screen** you can hide it, or give
+**The home screen button.** In **Launcher settings → Smart home → Launch from home screen** you can hide it, or give
 it a plain house or the Home Assistant icon. A button remapper can also open the panel, as the activity
 `com.zainajam.easygridtvlauncher/.HomeAssistantActivity`, listed as **Home Assistant**.
 
@@ -203,7 +217,7 @@ it a plain house or the Home Assistant icon. A button remapper can also open the
 affiliated with Home Assistant or the Open Home Foundation.*
 
 **Backups and other TVs.** A backup keeps the server's address, the chosen devices, favourites, names and button
-settings (the remote button and the home screen button included), but never the access token, so after restoring you enter the token again. Copying to other TVs can send the
+settings (the remote control button and the home screen button included), but never the access token, so after restoring you enter the token again. Copying to other TVs can send the
 token too, over the paired connection.
 
 ### Your own names and pictures
@@ -219,19 +233,21 @@ Press OK on the **gear** button, then **Launcher settings**.
 |---|---|
 | **General** | Style (Android TV or Google TV) · Tile corners · Tile border colour |
 | **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Spacing · Manage categories · Wallpaper and dimming · Clock |
-| **App Drawer** | Layout (list or grid) · Panel width · Tiles or Icons, and their size · Hidden apps |
-| **Recent apps** | Exclude from Recent Apps · Inactive apps |
-| **Smart home** | Smart Home on Home Screen: show · what it opens · icon. Home Assistant: connect · remote button · devices on the panel · refresh devices · disconnect |
+| **App drawer** | Remote control button · Layout (list or grid) · Panel width · Tiles and icons, and their size · Hidden apps |
+| **Recent apps** | Remote control button · Exclude from Recent apps · Inactive apps |
+| **Smart home** | Launch from home screen: show · what it opens · icon. Home Assistant: connect · remote control button · devices on the panel · refresh devices · disconnect |
 | **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
-| **Advanced** | Make default launcher · Remote control (Hold Home, Press Home twice) |
+| **Advanced** | Make default launcher |
 | **Permissions** | Debugging access · Notification access · Accessibility permission |
 | **App versions** | About (features and what is new) · Check for updates |
 
 ![Launcher settings: General and Home screen](screenshots/06-settings-general.png)
 
-| App Drawer and Recent apps | Advanced and Permissions |
+| App drawer and Recent apps | Advanced and Permissions |
 |---|---|
-| ![App drawer and recent apps settings](screenshots/07-settings-drawer-recent.png) | ![Make default launcher, remote control and permissions](screenshots/08-settings-advanced-permissions.png) |
+| ![App drawer and recent apps settings](screenshots/07-settings-drawer-recent.png) | ![Advanced settings and permissions](screenshots/08-settings-advanced-permissions.png) |
+
+*These two pictures are from an earlier version, before the Remote control button settings.*
 
 ### Backup, restore and copying to other TVs
 
@@ -259,9 +275,9 @@ Press OK on the **gear** button, then **Launcher settings**.
   *Build* seven times to unlock **Developer options**, then turn on **Network debugging** (or *ADB debugging* over
   the network) and open Recent apps again. Boxes that offer only *Wireless debugging* with a pairing code and no
   plain network debugging are not supported.
-- **Hold Home or double-press Home does nothing.** Turn on the **Accessibility permission** and the two switches under
-  *Advanced → Remote control*. If another app already uses Home, let that one do the job and turn the launcher's
-  switches off.
+- **Hold Home, double-press Home or a chosen button does nothing.** Turn on the **Accessibility permission**, and check
+  the **Remote control button** under *App drawer*, *Recent apps* or *Home Assistant*. If another app already manages
+  your remote, let that one do the job and leave the launcher's settings off.
 - **My box asks me to choose a home screen.** You have not used **Make default launcher** yet, or another launcher is
   also installed.
 - **An update will not install.** The TV must allow installs from the app. The new file must also be signed with the
