@@ -4,7 +4,7 @@
 categories you name, with an app drawer, recent apps and "now playing" controls one button away.**
 
 [**Download the latest version**](https://github.com/ZainAjam/EasyGridTVLauncher-releases/releases/latest)
-· [How to install](#install) · [What it does](#what-it-does) · [Settings](#settings)
+· [How to install](#install) · [What it does](#what-it-does) · [Settings](#settings) · [Support](#support-the-developer)
 
 ![The home screen: streaming apps in tidy rows](screenshots/01-home.png)
 
@@ -184,7 +184,8 @@ tick the devices to show, using **Search** to find them by part of a name. **Ref
 Home Assistant again, and takes off the panel anything it no longer has.
 
 **The panel.** A **Home Assistant** button appears at the top of the home screen, and opens a side panel in the chosen
-look. It has a small button for each kind of device, and your favourites below.
+look. It has a small button for each kind of device, ending with a silver **Settings** button, and your favourites
+below.
 
 | On the panel | Does |
 |---|---|
@@ -195,6 +196,7 @@ look. It has a small button for each kind of device, and your favourites below.
 | **Hold OK** on a device | **Set as favourite** or remove it, **Rename**, and **Move** (in the favourites) |
 | **Hold OK** on a kind-of-device button | **Edit title**, **Colour**, **Move** along the row, and reset |
 | **OK** on a kind-of-device button | Lists its devices; **Back** returns |
+| **OK** on the **Settings** button | Opens Home Assistant's settings over the panel; **Back** returns |
 
 **Device popups.**
 
@@ -243,7 +245,7 @@ Press OK on the **gear** button, then **Launcher settings**.
 | **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
 | **Advanced** | Make default launcher |
 | **Permissions** | Debugging access · Notification access · Accessibility permission |
-| **App versions** | About (features and what is new) · Check for updates |
+| **App versions** | About (features and what is new) · Support the developer · Check for updates |
 
 ![Launcher settings: General and Home screen](screenshots/06-settings-general.png)
 
@@ -286,6 +288,17 @@ Press OK on the **gear** button, then **Launcher settings**.
   same key as the one you have.
 - **Something else.** Open an issue on this page's **Issues** tab and say which TV or box and which Android version
   you have.
+
+## Support the developer
+
+Easy Grid TV Launcher is free. If you enjoy it, you can support its developer:
+
+- [Ko-fi](https://ko-fi.com/zainajam)
+- [GitHub Sponsors](https://github.com/sponsors/ZainAjam)
+- [PayPal](https://paypal.me/zainajam)
+
+In the launcher, **Launcher settings → App versions → Support the developer** shows each one with a code to scan with
+your phone. No payment goes through the launcher.
 
 ## Version history
 
