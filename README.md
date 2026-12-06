@@ -279,9 +279,12 @@ Press OK on the **gear** button, then **Launcher settings**.
 
 ### Backup, restore and copying to other TVs
 
-- **Back up** saves your home screen, categories, looks, wallpaper, tile names and pictures to a file in
-  `Download/EasyGridTVLauncher/`. **Restore a backup** puts them back, for example on a new box. The backup holds
-  no passwords or keys.
+- **Back up** saves the settings you tick (your home screen, categories, looks, wallpaper, tile names and pictures
+  and more) to a file in `Download/EasyGridTVLauncher/`. **Restore a backup** lists what the file holds and puts
+  back the ones you tick, for example on a new box. The backup holds no passwords or keys.
+- **Send a backup from a PC.** With network debugging on, a backup file can be sent to the TV with `adb`, and the TV
+  restores it at once, asking nothing. The Home Assistant part of a backup has an empty `"token"` line, which you can
+  fill in by hand if you want the token restored too. The steps are in the release notes.
 - **Copy between TVs** sends chosen settings from one TV running Easy Grid TV Launcher to others on the same
   network. You pair TVs once with a 6-digit code. Each receiving TV chooses whether to **ask each time** or
   **always allow** a sending TV, and the **Paired TVs** list shows what each TV has allowed.
@@ -293,7 +296,7 @@ Press OK on the **gear** button, then **Launcher settings**.
   TVs you pair** on your home network, to **your own Home Assistant server** if you connect one, and to **GitHub when
   you press Check for updates**.
 - The Home Assistant access token is kept on the TV, sealed with a key in the TV's key store. It is not in a backup,
-  and it goes to another TV only if you choose to copy it to one you have paired.
+  and it goes to another TV only if you choose to copy it to one you have paired. A backup leaves its token line empty unless you fill it in yourself.
 - It never reads your notifications and never reads what is on the screen.
 - Everything it knows about your setup stays on the TV, apart from backups you make yourself.
 
