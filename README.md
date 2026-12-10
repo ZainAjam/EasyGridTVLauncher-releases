@@ -19,6 +19,8 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
   font, colour and icon. First-time setup can sort several apps at once.
 - **App drawer.** Hold Home, or press a remote button you choose, to slide in a list (or grid) of every app, to add
   it to the home screen, open it, rename it, hide it or uninstall it.
+- **Every kind of app.** TV apps, phone apps, sideloaded apps and the box's own apps are all listed, and any of them
+  can go on the home screen. An app with no TV banner gets its icon on a tile of the icon's colour.
 - **Recent apps.** Press Home twice, or a button you choose, to see the apps that are open, switch to one, or close
   one. **Close all** frees up a slow box in one press.
 - **Now playing.** A button on the home screen shows what is playing in the background, and a small-window
