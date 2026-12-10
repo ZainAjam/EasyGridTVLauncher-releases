@@ -17,15 +17,19 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
   else. No ads, no recommendations, no promoted rows.
 - **Categories.** Group apps under titles of your own, such as *Streaming* or *Kids*, and give each title its own
   font, colour and icon. First-time setup can sort several apps at once.
+- **Folders.** Keep related apps together in a folder on the home screen, with a badge and tile colour of your
+  choice.
+- **App lock.** Ask for a 4-digit PIN before opening the apps you choose.
 - **App drawer.** Hold Home, or press a remote button you choose, to slide in a list (or grid) of every app, to add
   it to the home screen, open it, rename it, hide it or uninstall it.
 - **Every kind of app.** TV apps, phone apps, sideloaded apps and the box's own apps are all listed, and any of them
-  can go on the home screen. An app with no TV banner gets its icon on a tile of the icon's colour.
+  can go on the home screen. Phone apps, and apps with no TV banner, get a tile with their icon and name on the icon's
+  colour.
 - **Recent apps.** Press Home twice, or a button you choose, to see the apps that are open, switch to one, or close
   one. **Close all** frees up a slow box in one press.
 - **Now playing.** A button on the home screen shows what is playing in the background, and a small-window
   (picture-in-picture) video, with **Open** and **Stop**.
-- **Make it yours.** Android TV, Google TV or [One UI style](#styles), round or square tiles, your own tile pictures and names, a
+- **Make it yours.** Android TV, Google TV or [One UI theme](#themes), round or square tiles, your own tile pictures and names, a
   wallpaper of app colours, a solid colour or your own photo.
 - **Back up and copy.** Save your whole setup to a file, or copy it from one TV to others on the same network.
 - **Home Assistant.** Connect your own Home Assistant server, and control lights, air conditioners, switches, blinds
@@ -77,7 +81,7 @@ Easy Grid TV Launcher to install apps. It uses that only for its own updates.
 
 On first launch you can restore a backup, or set up as new in five steps:
 
-1. **Style:** Android TV, Google TV or One UI (see [Styles](#styles)). You can change it any time.
+1. **Theme:** Android TV, Google TV or One UI (see [Themes](#themes)). You can change it any time.
 2. **Permissions:** each is optional, and only switches on the feature it names:
    - **Debugging access** lets the launcher list and close recent apps, show the picture-in-picture button, and
      make itself the TV's default home screen. It connects only to your own TV (`127.0.0.1`), never to anything
@@ -86,7 +90,8 @@ On first launch you can restore a backup, or set up as new in five steps:
    - **Notification access** lets the **Now playing** button see what is playing. It reads media controls only,
      never your notifications.
    - **Accessibility permission** lets the launcher notice a held Home button, a double press of Home, and the remote
-     buttons you choose. Nothing on the screen is read. Skip it if you use none of these.
+     buttons you choose, and lets **App lock** ask for its PIN everywhere. Nothing on the screen is read. Skip it if
+     you use none of these.
 3. **Remote control:** should the launcher act on your remote to open Recent apps, the app drawer and smart home
    panels? **Yes** turns on **Hold Home** for the app drawer and **Press Home twice** for Recent apps, keeping any
    button you had already chosen. **No** turns all of the launcher's remote buttons off, for a box that another app,
@@ -121,7 +126,7 @@ exactly what it will turn off, and asks first. It needs debugging access.
 | **Hold Home** | App drawer, sliding in from the right |
 | **Press Home twice** | Recent apps |
 | **OK** on the gear button | **Launcher settings** or **System settings** |
-| **Hold OK** (or Menu, Info) on a home tile | A menu: **Remove from home screen**, **Move**, **Add to category**, **Edit tile**, **App info** |
+| **Hold OK** (or Menu, Info) on a home tile | A menu: **Remove from home screen**, **Move**, **Add to folder**, **Add to category**, **Edit tile**, **App info** |
 | **Hold OK** on an app in All apps | **Add to home screen**, **Open**, **Edit tile**, **Hide from All apps**, **Uninstall**, **App info** |
 | **Up** on a recent app | Closes it |
 | **Back** | Closes the drawer; on the home screen, selects the first tile |
@@ -152,6 +157,29 @@ On a home tile choose **Move**. The tile you are moving keeps its colour and gro
 goes grey, so it is clear what is being moved. Use the arrows and watch it trade places with its neighbour. **OK**
 saves, **Back** cancels. To move a whole category, go left from the first tile in it, choose the move (arrows)
 button by its title, and press Up or Down.
+
+### Folders
+
+Hold OK on a home tile and choose **Add to folder** to start a folder or add to one. The folder's tile shows the first
+icons in it and its name, and **OK** opens it.
+
+- **Hold OK on the folder:** add or remove apps, rename, move, put it in a category, or delete it. Deleting a folder
+  keeps its apps on the home screen.
+- **Hold OK on an app inside:** **Move** it with the arrows (**OK** saves, **Back** cancels), or remove it from the
+  folder.
+- **Launcher settings → Home screen → Folders** sets the folder badge, or none, and the folder tile colour.
+
+### App lock
+
+**Launcher settings → Advanced → App lock** asks for a 4-digit PIN before opening the apps you choose, from the home
+screen, All apps and Recent apps. **Ask everywhere else**, as by voice or from another app, is optional and needs the
+Accessibility permission. You can be asked each time, or again only after the TV sleeps.
+
+> **Remember the PIN.** A forgotten one can only be removed by clearing the launcher's data in Android's settings,
+> which also removes every other launcher setting.
+
+It keeps others at the remote out of an app, but it is not a security boundary: whoever can change Android's settings
+can get round it.
 
 ### Categories
 
@@ -223,7 +251,7 @@ button, and it opens the panel over any app; pressing it again closes the panel.
 [Remote control buttons](#remote-control-buttons).
 
 **The home screen button.** It shows from the start, whether or not a smart home is connected. In **Launcher
-settings → Smart home → Launch from home screen** you can hide it, or give it a plain house or the Home Assistant
+settings → Status bar → Smart home icon** you can hide it, or give it a plain house or the Home Assistant
 icon. A button remapper can also open the panel, as the activity
 `com.zainajam.easygridtvlauncher/.HomeAssistantActivity`, listed as **Home Assistant**.
 
@@ -245,13 +273,14 @@ Press OK on the **gear** button, then **Launcher settings**.
 
 | Section | What is in it |
 |---|---|
-| **General** | Style (Android TV, Google TV or One UI) · Tile corners · Tile border colour |
-| **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Spacing · Manage categories · Wallpaper and dimming · Clock |
+| **General** | Launcher Theme (Android TV, Google TV or One UI) · Tile corners · Tile border colour |
+| **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Name on icon tiles · Spacing · Manage categories · Folders · Wallpaper and dimming |
+| **Status bar** | Smart home icon · Network icon · Settings icon · Clock |
 | **App drawer** | Remote control button · Layout (list or grid) · Panel width · Tiles and icons, and their size · Hidden apps |
 | **Recent apps** | Remote control button · Exclude from Recent apps · Inactive apps |
-| **Smart home** | Launch from home screen: show · what it opens · icon. Home Assistant: connect · remote control button · devices on the panel · refresh devices · disconnect |
+| **Smart home** | Home Assistant: connect · remote control button · devices on the panel · refresh devices · disconnect |
 | **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
-| **Advanced** | Make default launcher |
+| **Advanced** | Make default launcher · App lock |
 | **Permissions** | Debugging access · Notification access · Accessibility permission |
 | **App versions** | About (features and what is new) · Support the developer · Check for updates |
 
@@ -261,17 +290,17 @@ Press OK on the **gear** button, then **Launcher settings**.
 |---|---|
 | ![App drawer and recent apps settings](screenshots/07-settings-drawer-recent.png) | ![Advanced settings and permissions](screenshots/08-settings-advanced-permissions.png) |
 
-### Styles
+### Themes
 
-**Style**, under **General**, changes the look of every screen of the launcher, including its menus and questions.
+**Launcher Theme**, under **General**, changes the look of every screen of the launcher, including its menus and questions.
 
-| Style | Looks like | Font |
+| Theme | Looks like | Font |
 |---|---|---|
 | **Android TV** (to begin with) | Flat panels down the right of the screen | Your TV's own |
 | **Google TV** | Navy surfaces, rounded cards, and settings that fill the screen | Google Sans |
 | **One UI** | Black screens, large titles, rows grouped in rounded blocks, and menus along the bottom | Hind |
 
-- Android 6 and 7 show every style in the TV's own font. So do letters a style's font lacks: Hind has Latin letters
+- Android 6 and 7 show every theme in the TV's own font. So do letters a theme's font lacks: Hind has Latin letters
   only.
 - One UI follows the dark mode of Samsung's
   [One UI design guidelines](https://developer.samsung.com/one-ui/index.html). Samsung's own fonts are not included.
@@ -299,7 +328,8 @@ Press OK on the **gear** button, then **Launcher settings**.
   you press Check for updates**.
 - The Home Assistant access token is kept on the TV, sealed with a key in the TV's key store. It is not in a backup,
   and it goes to another TV only if you choose to copy it to one you have paired. A backup leaves its token line empty unless you fill it in yourself.
-- It never reads your notifications and never reads what is on the screen.
+- It never reads your notifications and never reads what is on the screen. Only while **App lock** is set to ask
+  everywhere else is it told which app comes to the front.
 - Everything it knows about your setup stays on the TV, apart from backups you make yourself.
 
 ## Questions and problems
