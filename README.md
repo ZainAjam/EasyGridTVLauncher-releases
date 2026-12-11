@@ -30,7 +30,7 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
 - **Now playing.** A button on the home screen shows what is playing in the background, and a small-window
   (picture-in-picture) video, with **Open** and **Stop**.
 - **Make it yours.** Android TV, Google TV or [One UI theme](#themes), round or square tiles, your own tile pictures and names, a
-  wallpaper of app colours, a solid colour or your own photo.
+  wallpaper of app colours, a solid colour, your own photo or a slideshow of a folder of pictures.
 - **Back up and copy.** Save your whole setup to a file, or copy it from one TV to others on the same network.
 - **Home Assistant.** Connect your own Home Assistant server, and control lights, air conditioners, switches, blinds
   and doors, locks, vacuums, fans, cameras and sensors from a side panel, with your favourites at the top. Open it
@@ -72,7 +72,7 @@ only if you trust it.
 
 ### Updating
 
-In **Launcher settings → App versions → Check for updates**, the launcher asks this page whether there is a newer
+In **Launcher settings → About → Check for updates**, the launcher asks this page whether there is a newer
 release. It looks only when you press the button. If there is one, it shows the version and what is new, and
 **Download and install** hands the file to Android, which asks before installing. From Android 8 you first allow
 Easy Grid TV Launcher to install apps. It uses that only for its own updates.
@@ -105,7 +105,7 @@ Anything you skip can be done later in **Launcher settings**, and **Run setup ag
 ### Making it your home screen
 
 Most TV boxes keep their own home screen no matter what, so **Make default launcher** (Launcher settings →
-Advanced) asks Android to switch off the box's own Android TV / Google TV home screens and use this one. It shows
+Default and Permissions) asks Android to switch off the box's own Android TV / Google TV home screens and use this one. It shows
 exactly what it will turn off, and asks first. It needs debugging access.
 
 > **Switch it off before you uninstall the launcher.** Otherwise the box may be left with no home screen. If that
@@ -171,7 +171,7 @@ icons in it and its name, and **OK** opens it.
 
 ### App lock
 
-**Launcher settings → Advanced → App lock** asks for a 4-digit PIN before opening the apps you choose, from the home
+**Launcher settings → App lock** asks for a 4-digit PIN before opening the apps you choose, from the home
 screen, All apps and Recent apps. **Ask everywhere else**, as by voice or from another app, is optional and needs the
 Accessibility permission. You can be asked each time, or again only after the TV sleeps.
 
@@ -183,8 +183,7 @@ can get round it.
 
 ### Categories
 
-Hold OK on a tile and choose **Add to category**, or manage them in **Launcher settings → Home screen → Manage
-categories**. A tile already in a category has **Move to another category** instead: pick another one, make a new one,
+Hold OK on a tile and choose **Add to category**, or manage them in **Launcher settings → Home screen → Categories**. A tile already in a category has **Move to another category** instead: pick another one, make a new one,
 or choose **No category**. In lists like this, rows that do something have an icon and a colour of their own, so they
 aren't mistaken for your category names.
 
@@ -271,18 +270,20 @@ boxes without a file picker. It also does for your wallpaper photo.
 
 Press OK on the **gear** button, then **Launcher settings**.
 
-| Section | What is in it |
+| Page | What is in it |
 |---|---|
-| **General** | Launcher Theme (Android TV, Google TV or One UI) · Tile corners · Tile border colour |
-| **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Name on icon tiles · Spacing · Manage categories · Folders · Wallpaper and dimming |
-| **Status bar** | Smart home icon · Network icon · Settings icon · Clock |
+| **Look** | Launcher Theme (Android TV, Google TV or One UI) · Tile corners · Tile border colour |
+| **Home screen** | Tiles per row · App names · Focus effect (border or glow) · Name on icon tiles · Spacing · Categories · Folders · Wallpaper (app colours, a colour, a photo or a folder slideshow) and dimming |
+| **Status bar** | When scrolling (stays at the top with an adjustable shade, or scrolls with the tiles) · Smart home icon · Network icon · Settings icon · Clock |
 | **App drawer** | Remote control button · Layout (list or grid) · Panel width · Tiles and icons, and their size · Hidden apps |
 | **Recent apps** | Remote control button · Exclude from Recent apps · Inactive apps |
+| **App lock** | PIN · Locked apps · where to ask · Ask again |
 | **Smart home** | Home Assistant: connect · remote control button · devices on the panel · refresh devices · disconnect |
-| **Bulk settings** | Back up and restore · Copy between TVs · Run setup again |
-| **Advanced** | Make default launcher · App lock |
-| **Permissions** | Debugging access · Notification access · Accessibility permission |
-| **App versions** | About (features and what is new) · Support the developer · Check for updates |
+| **Batch settings** | Back up and restore · Copy between TVs · Run setup again |
+| **Default and Permissions** | Make default launcher · Debugging access · Notification access · Accessibility permission. The row says **Needs attention** when one is missing |
+| **About** | About (features and what is new) · Support the developer · Check for updates |
+
+Every setting has its own icon, and a row with an arrow opens a page. **Back** or **Left** returns to the row that opened it.
 
 ![Launcher settings: General and Home screen](screenshots/06-settings-general.png)
 
@@ -292,7 +293,7 @@ Press OK on the **gear** button, then **Launcher settings**.
 
 ### Themes
 
-**Launcher Theme**, under **General**, changes the look of every screen of the launcher, including its menus and questions.
+**Launcher Theme**, under **Look**, changes the look of every screen of the launcher, including its menus and questions.
 
 | Theme | Looks like | Font |
 |---|---|---|
@@ -356,10 +357,10 @@ Easy Grid TV Launcher is free. If you enjoy it, you can support its developer:
 - [GitHub Sponsors](https://github.com/sponsors/ZainAjam)
 - [PayPal](https://paypal.me/zainajam)
 
-In the launcher, **Launcher settings → App versions → Support the developer** shows each one with a code to scan with
+In the launcher, **Launcher settings → About → Support the developer** shows each one with a code to scan with
 your phone. No payment goes through the launcher.
 
 ## Version history
 
 See the [releases page](https://github.com/ZainAjam/EasyGridTVLauncher-releases/releases) for what changed in
-each version. The same list is in the app, under **App versions → About**.
+each version. The same list is in the app, under **About → About**.
