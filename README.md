@@ -270,8 +270,14 @@ or full screen. For each alert you choose:
 - whether to **pause** what is playing (it keeps playing to begin with).
 
 **Try it now** shows an alert at once. The launcher asks Home Assistant for the chosen sensors every 2 seconds, only
-while the TV is on, so a sensor that turns on and off again within that time can be missed. Alerts are drawn using
-the Home button permission, so it must be on. Alerts are part of a backup, and hold only names and choices.
+while the TV is on, so a sensor that turns on and off again within that time can be missed.
+
+Alerts are drawn by the launcher's Home button permission (the Accessibility service) when it is on. On a TV where
+another app, such as tvQuickActions, has Accessibility, they use Android's **Display over other apps** permission
+instead. **Allow display over other apps**, in Camera alerts, grants it through the launcher's own debugging if that
+is approved, and otherwise opens Android's screen for it.
+
+Alerts are part of a backup and can be copied to other TVs, and hold only names and choices.
 
 **A button on your remote.** In **Launcher settings → Smart home → Home Assistant → Remote control button**, choose a
 button, and it opens the panel over any app; pressing it again closes the panel. See
