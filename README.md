@@ -21,7 +21,8 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
   choice.
 - **App lock.** Ask for a 4-digit PIN before opening the apps you choose.
 - **App drawer.** Hold Home, or press a remote button you choose, to slide in a list (or grid) of every app, to add
-  it to the home screen, open it, rename it, hide it or uninstall it.
+  it to the home screen (choosing its category), open it, rename it, pin it to the top, hide it or uninstall it. Pinned
+  apps get their own **Pinned** section above the rest.
 - **Every kind of app.** TV apps, phone apps, sideloaded apps and the box's own apps are all listed, and any of them
   can go on the home screen. Phone apps, and apps with no TV banner, get a tile with their icon and name on the icon's
   colour.
@@ -35,6 +36,8 @@ categories you name, with an app drawer, recent apps and "now playing" controls 
 - **Home Assistant.** Connect your own Home Assistant server, and control lights, air conditioners, switches, blinds
   and doors, locks, vacuums, fans, cameras and sensors from a side panel, with your favourites at the top. Open it
   from the home screen, or from any app with a button on your remote.
+- **Camera alerts.** When a Home Assistant sensor or event happens, such as a doorbell, a camera's picture or video
+  comes up in a corner of the screen, or full screen, over any app.
 
 | Home screen with titled categories | Google TV style, rounded tiles |
 |---|---|
@@ -127,7 +130,7 @@ exactly what it will turn off, and asks first. It needs debugging access.
 | **Press Home twice** | Recent apps |
 | **OK** on the gear button | **Launcher settings** or **System settings** |
 | **Hold OK** (or Menu, Info) on a home tile | A menu: **Remove from home screen**, **Move**, **Add to folder**, **Add to category**, **Edit tile**, **App info** |
-| **Hold OK** on an app in All apps | **Add to home screen**, **Open**, **Edit tile**, **Hide from All apps**, **Uninstall**, **App info** |
+| **Hold OK** on an app in All apps | **Add to home screen**, **Open**, **Pin to top of All apps**, **Edit tile**, **Hide from All apps**, **Uninstall**, **App info** |
 | **Up** on a recent app | Closes it |
 | **Back** | Closes the drawer; on the home screen, selects the first tile |
 
@@ -243,7 +246,32 @@ below.
 - **Fans, blinds and doors** have sliders and buttons for speed, direction, position and more.
 
 A light, switch, fan, air conditioner or vacuum shows a solid picture while it is on or working, and a dimmer
-outline when it is not. Sensors are shown but not switched, and unlocking a lock asks first.
+outline when it is not. Sensors are shown but not switched, and unlocking a lock asks first. A lock that is unlocked
+shows an open padlock.
+
+**Locks that need a code.** If Home Assistant asks for a code to unlock a lock, the launcher asks on a number pad and
+sends what you type. If the lock has not opened a few seconds later, it tells you the code may be wrong, with **Try
+again**. Closing a lock needs no code from you.
+
+**Remote lock codes.** So that no one watching the TV sees your digits, **Launcher settings → Smart home → Home
+Assistant → Remote lock codes** lets you record a run of 4 to 12 remote buttons, twice, and tie it to a lock's code.
+Press the same buttons later and the lock opens, showing only dots. After two wrong tries the number pad takes over.
+These codes are kept sealed on the TV, and are never in a backup or copied to other TVs.
+
+**Camera alerts.** In **Launcher settings → Smart home → Home Assistant → Camera alerts**, pair a camera with a binary
+sensor (when it turns on or off) or an event. When it happens, the camera shows in a corner of the screen over any app,
+or full screen. For each alert you choose:
+
+- a **name**, and whether the **title** shows on the picture (hidden to begin with);
+- a **picture** or **video** (video to begin with);
+- the **size**: Small, Medium, Large (to begin with), Huge or Full screen;
+- the **corner**: bottom right to begin with;
+- how long it shows: 10, 20 (to begin with), 30 or 60 seconds;
+- whether to **pause** what is playing (it keeps playing to begin with).
+
+**Try it now** shows an alert at once. The launcher asks Home Assistant for the chosen sensors every 2 seconds, only
+while the TV is on, so a sensor that turns on and off again within that time can be missed. Alerts are drawn using
+the Home button permission, so it must be on. Alerts are part of a backup, and hold only names and choices.
 
 **A button on your remote.** In **Launcher settings → Smart home → Home Assistant → Remote control button**, choose a
 button, and it opens the panel over any app; pressing it again closes the panel. See
