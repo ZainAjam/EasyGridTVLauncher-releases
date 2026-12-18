@@ -129,8 +129,8 @@ exactly what it will turn off, and asks first. It needs debugging access.
 | **Hold Home** | App drawer, sliding in from the right |
 | **Press Home twice** | Recent apps |
 | **OK** on the gear button | **Launcher settings** or **System settings** |
-| **Hold OK** (or Menu, Info) on a home tile | A menu: **Remove from home screen**, **Move**, **Add to folder**, **Add to category**, **Edit tile**, **App info** |
-| **Hold OK** on an app in All apps | **Add to home screen**, **Open**, **Pin to top of All apps**, **Edit tile**, **Hide from All apps**, **Uninstall**, **App info** |
+| **Hold OK** (or Menu, Info) on a home tile | A menu: **Move**, **Add to category**, **Add to folder**, **Edit tile**, **Remove from home screen**, **App info** |
+| **Hold OK** on an app in All apps | **Add to home screen** (asking which category first), **Pin to top of All apps**, **Edit tile**, **Hide from All apps**, **App info**, **Uninstall** |
 | **Up** on a recent app | Closes it |
 | **Back** | Closes the drawer; on the home screen, selects the first tile |
 
@@ -272,10 +272,11 @@ or full screen. For each alert you choose:
 **Try it now** shows an alert at once. The launcher asks Home Assistant for the chosen sensors every 2 seconds, only
 while the TV is on, so a sensor that turns on and off again within that time can be missed.
 
-Alerts are drawn by the launcher's Home button permission (the Accessibility service) when it is on. On a TV where
-another app, such as tvQuickActions, has Accessibility, they use Android's **Display over other apps** permission
-instead. **Allow display over other apps**, in Camera alerts, grants it through the launcher's own debugging if that
-is approved, and otherwise opens Android's screen for it.
+Alerts need Android's **Display over other apps** permission for the launcher. Making an alert asks for it at the
+end, with **Allow**, so that it is not missed. It is given through the launcher's own debugging if that is approved,
+and otherwise Android's screen for it opens. Until it is given, the alert's page and the Camera alerts row say it
+will not show yet. If the launcher's Home button permission (the Accessibility service) is already on, that draws
+the alerts instead and needs nothing extra.
 
 Alerts are part of a backup and can be copied to other TVs, and hold only names and choices.
 
@@ -353,7 +354,8 @@ Every setting has its own icon, and a row with an arrow opens a page. **Back** o
   fill in by hand if you want the token restored too. The steps are in the release notes.
 - **Copy between TVs** sends chosen settings from one TV running Easy Grid TV Launcher to others on the same
   network. You pair TVs once with a 6-digit code. Each receiving TV chooses whether to **ask each time** or
-  **always allow** a sending TV, and the **Paired TVs** list shows what each TV has allowed.
+  **always allow** a sending TV, and the **Paired TVs** list shows what each TV has allowed, which version of the launcher it has, and whether it
+  can take the settings you are sending.
 
 ## Privacy
 
